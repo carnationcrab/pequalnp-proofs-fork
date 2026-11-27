@@ -17,8 +17,8 @@ function of a listed graph on 24 vertices with 44 edges. The desk says the truth
 
 1. Small graphs by SAT (`mono.py`, full truth tables, every gate an AND/OR of two earlier
    wires). The least size was |E| + tau - 1 every time: P4 (4), P5 (5), triangle (4), C5 (7),
-   double star (6), P6 (7), C6 (8), spider with three legs of length 2 (8). C7 has no circuit
-   with 8 gates (formula gives 10; 9 was still running when the unit was handed back).
+   double star (6), P6 (7), C6 (8), spider with three legs of length 2 (8), C7 (10: no circuit with 9 gates,
+   11 minutes of search).
    So the statement looks true, and a circuit with 53 gates would need a trick that none of
    these graphs has.
 2. Star-shaped circuits cannot do better than 54 here: with no 4-cycle two stars share at most
