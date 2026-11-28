@@ -96,10 +96,10 @@ def pinned(T, K, v, c, fs, solver='cadical153'):
     for i in range(K):
         for j in range(L):
             for j2 in range(j): cl.append([-M[i][j], -M[i][j2]])
-        # a gate matched to nothing dies under the restriction: constant 1 there, or a copy of one of its inputs
+        # a gate matched to nothing dies under the restriction: constant c there, or a copy of one of its inputs
         one = nv(); cp = nv()
         cl.append([M[i][j] for j in range(L)] + [one, cp])
-        for r in half: cl.append([-one, val[6 + i][r]])
+        for r in half: cl.append([-one, val[6 + i][r] if c else -val[6 + i][r]])   # constant c on the restricted half
         for (a, b), sv in sel[i].items():
             ea = nv(); eb = nv(); cl.append([-cp, -sv, ea, eb])
             for r in half:

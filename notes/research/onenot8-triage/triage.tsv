@@ -4,3 +4,8 @@ L-meta-33569	0-3 0-4 1-4 0-5 1-5 3-5 0-6 2-6 3-6 4-6 1-7 2-7 3-7 4-7 5-7	witness
 L-meta-52474	0-3 1-3 0-4 2-4 0-5 1-5 3-5 1-6 2-6 4-6 0-7 1-7 2-7 3-7 4-7 5-7 6-7	witness size s = 16	rt1 [[1, 13], [2, 13], [4, 13], [8, 12], [16, 12], [32, 12], [64, 12], [128, 12]] tables time 265.2	s > 15: engine limit
 L-meta-51540	0-3 1-4 2-4 0-5 1-5 3-5 0-6 2-6 3-6 4-6 1-7 2-7 4-7 5-7 6-7	witness size s = 16	rt1 [[1, 12], [2, 12], [4, 12], [8, 12], [16, 12], [32, 12], [64, 12], [128, 12]] tables time 133.5	s > 15: engine limit
 L-meta-53058	0-2 1-3 0-4 2-4 0-5 1-5 2-5 3-5 0-6 1-6 2-6 3-6 4-6 0-7 1-7 2-7 3-7 4-7 5-7 6-7	witness size s = 16	rt1 [[1, 12], [2, 12], [4, 12], [8, 12], [16, 12], [32, 13], [64, 13], [128, 12]] tables time 235.2	s > 15: engine limit
+L-meta-51626	0-3 1-3 0-4 2-4 0-5 1-5 3-5 4-5 0-6 1-6 2-6 3-6 4-6 1-7 2-7 3-7 4-7 5-7	witness size s = 16	rt1 [[1, 12], [2, 12], [4, 12], [8, 12], [16, 12], [32, 12], [64, 12], [128, 11]] tables time 550.7	s > 15: engine limit
+L-meta-52468	17 edges	witness 16; with the limit raised to 16 the size-15 searches are far over the time limit
+L-meta-52952	19 edges	witness 16; size-15 search with 3 NOT gates alone about 15 min
+L-meta-51626	18 edges	witness 16
+L-meta-35642	15 edges	witness 16; size-14 searches with 0-2 NOT gates over memory as single pieces

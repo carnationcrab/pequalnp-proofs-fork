@@ -22,7 +22,7 @@ if not os.path.exists(f'{D}/wit.json'):
     from sop import sop
     E = [tuple(e) for e in meta['E']]; lo = max(L for _, L in rt['rt1'])
     wit = None
-    for s in range(lo, 17):
+    for s in range(lo, 18):
         for k in range(1, (s + 1) // 2 + 1):
             n1 = s - (2 * k - 1)
             if n1 < 0: continue
@@ -33,7 +33,7 @@ if not os.path.exists(f'{D}/wit.json'):
     json.dump(wit, open(f'{D}/wit.json', 'w'))
 wit = json.load(open(f'{D}/wit.json')); s = len(wit)
 print('witness size s =', s, flush=True)
-if s > 15: print('s > 15: engine limit'); sys.exit(1)
+if s > 16: print('s > 16: engine limit'); sys.exit(1)
 from chunk import run_chunk, MM
 T = [tuple(e) for e in rt['rt1'] + rt['rt2'] + rt['rt3']]
 FF = 2 ** MM - 1

@@ -2,7 +2,7 @@ import sys, json, subprocess, os, re, itertools, time
 G = os.path.dirname(os.path.abspath(__file__))
 LP = open(G + '/leanpath.txt').read().strip(); LEAN = open(G + '/leanbin.txt').read().strip()
 def pairs(T): return '[' + ', '.join('(%d, %d)' % e for e in T) + ']'
-def run_queries(D, unit, tag, T, queries, cap=15):
+def run_queries(D, unit, tag, T, queries, cap=16):
     """queries: list of (name, Z, start). For each, find max L<=cap with okE [] (pr T Z) (Z, L) = true. returns dict Z->L"""
     src = f"""import Eng{unit}
 open Lean Meta Elab Command PEqualNP.Outside.L_meta_{unit}
@@ -77,7 +77,7 @@ run_cmd liftTermElabM do
     m = re.search(r'RES (\d)', out)
     if not m: return 'ERR ' + out[-200:], round(time.time() - t0, 1), peak
     return ('true' if m.group(1) == '1' else 'false'), round(time.time() - t0, 1), peak
-def level_capped(D, unit, tag, T, Zs, par=2, cap=5500, tmax=45, top=15):
+def level_capped(D, unit, tag, T, Zs, par=2, cap=5500, tmax=45, top=16):
     from concurrent.futures import ThreadPoolExecutor
     def work(Z):
         L = max([l for (z2, l) in T if (z2 & Z) == Z and z2 != Z] + [0]); log = []

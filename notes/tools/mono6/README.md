@@ -41,3 +41,27 @@ files `leanpath.txt` / `leanbin.txt` (LEAN_PATH and the lean binary) next to the
   passes, else base minus one). `eprobe.py` with the base tables can say "no" wrongly. A
   "yes" must always be confirmed by an actual witness.
 - Shell arithmetic overflows on these tables (they are 64-bit); compute them in Python.
+
+## Tables that need a 13-gate witness (added 28 Nov, evening)
+
+The batch the desk has left ("Table 2") needs 13-gate witnesses and the heavier engine of the
+merged L_meta_44636 (template `tpl13_44636.lean`): restrictions of an input to 0 and to 1
+(Z has 12 bits), 12 cut masks, table rows in groups. Decoded and regenerated here:
+
+| script | what it does |
+|---|---|
+| `dec13.py` | reads the 12 cut masks; mask i < 6 = coordinates where input i is on in X or Y, mask 6+i = everything except (pairs with input i on in both X and Y, fingerprints with it on in X). Exact on three proofs. |
+| `mk13.py` | engine file and full proof file from the template; `python3 mk13.py` regenerates the template from its own data (only the layout of the root checks differs) |
+| `oracle13.py` | bound tables over the 12-bit restrictions (about 2 minutes); equal to the tables in two other contributors' proofs of the same units |
+| `feas13.py` | measures the root searches, scans a heavy one hash value by hash value inside one Lean process, packs the values into pieces of about 24 s, writes `plan.json`. Use a prime hash modulus (211): with an even one half the hash values are empty and the rest twice as heavy. Calibration: an accepted proof has pieces of 38 s and 6.6 GB resident on this scale. |
+| `run13.py` | the whole pipeline for one table |
+| `nbr.py`, `nbr2.py` | witness search by editing the witnesses of merged siblings (all relabellings, up to two gate changes, or one inserted gate) |
+| `dsat.py` | the same idea with SAT: at most d gates differ from a sibling's circuit |
+| `chain.py`, `sibchain.py`, `guess1.py`, `probe13.py` | the kernel search as an oracle with some gates fixed as free wires; validated: with 3 or 4 gates of a real witness fixed it answers yes and names the right next gates |
+
+Validated end to end on the table of L-meta-47155 (already proved by someone else): the
+generated 272 KB file compiles without errors in 14 minutes.
+
+Also in `../onenot8/`: the engine's 15-gate limit is only a constant (`L ≤ 15` and
+`Nat.ble e.2 15`); with 16 the soundness proof still compiles. It does not help in
+practice: for the 16-gate graphs the size-15 searches run far over the time limit.
