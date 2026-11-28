@@ -1,4 +1,4 @@
-# L-meta-19517: no 10-gate AND/OR/NOT circuit found (exhausted search, not a proof)
+# L-meta-19517: no 10-gate AND/OR/NOT circuit found (complete search, not a proof)
 
 Statement: the 5 by 5 bipartite graph with mask 7876468 is represented on the one-a-side
 promise by an AND/OR/NOT circuit of fan-in two with at most 10 gates.
@@ -11,8 +11,11 @@ promise by an AND/OR/NOT circuit of fan-in two with at most 10 gates.
 
 Result: the search below is complete and found nothing. Under the argument in this note
 there is no such circuit with 10 or fewer gates. This is a computer search with a pencil
-argument around it. Nothing here is checked by Lean, so it is a report, not a proof, and
-the unit was handed back as `exhausted` with the sha256 of `search.py`:
+argument around it. Nothing here is checked by Lean, so it is a report, not a proof.
+
+The unit was handed back as `statement_seems_false`. (The desk refused the reason
+`exhausted` for it: that reason is only for a range of a sharded search, and this unit
+has none.) sha256 of `search.py` as run:
 
     6ff10c4ffe5eb36794c0e0a8dd9b4679e7f2198b5f6f663f8c4dd46a2a799c29
 
