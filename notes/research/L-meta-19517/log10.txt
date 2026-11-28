@@ -1,0 +1,94 @@
+102 cases     
+U (0, 5, 6) t 1 UNSAT
+U (3, 5, 6) t 1 UNSAT
+U (1, 5, 6) t 1 UNSAT
+U (2, 5, 6) t 1 UNSAT
+U (4, 5, 6) t 1 UNSAT
+U (0, 5, 6) t 2 UNSAT
+U (2, 5, 6) t 2 UNSAT
+U (1, 5, 6) t 2 UNSAT
+U (3, 5, 6) t 2 UNSAT
+U (0, 5, 6) t 3 UNSAT
+U (4, 5, 6) t 2 UNSAT
+U (2, 5, 6) t 3 UNSAT
+U (1, 5, 6) t 3 UNSAT
+U (0, 5, 6) t 4 UNSAT
+U (1, 5, 6) t 4 UNSAT
+U (2, 5, 6) t 4 UNSAT
+U (3, 5, 6) t 4 UNSAT
+U (4, 5, 6) t 4 UNSAT
+U (4, 5, 6) t 3 UNSAT
+U (0, 5) t 1 UNSAT 43.2
+U (0, 7) t 1 UNSAT 47.9
+U (0, 8) t 1 UNSAT 43.4
+U (0, 9) t 1 UNSAT 50.0
+U (1, 5) t 1 UNSAT 58.6
+U (1, 7) t 1 UNSAT 48.1
+U (1, 8) t 1 UNSAT 57.8
+U (1, 9) t 1 UNSAT 52.9
+U (2, 5) t 1 UNSAT 55.9
+U (2, 7) t 1 UNSAT 40.6
+U (5, 6) t 1 UNSAT 293.4
+U (2, 8) t 1 UNSAT 39.7
+U (2, 9) t 1 UNSAT 37.3
+U (3, 5) t 1 UNSAT 42.0
+U (3, 7) t 1 UNSAT 40.9
+U (3, 8) t 1 UNSAT 56.6
+U (4, 5) t 1 UNSAT 53.8
+U (3, 9) t 1 UNSAT 65.7
+U (4, 7) t 1 UNSAT 44.2
+U (4, 8) t 1 UNSAT 36.6
+U (3, 5, 6) t 3 UNSAT
+U (4, 9) t 1 UNSAT 50.6
+U (0, 5) t 2 UNSAT 192.4
+U (0, 7) t 2 UNSAT 231.6
+U (0, 8) t 2 UNSAT 231.0
+U (0, 9) t 2 UNSAT 249.1
+U (1, 7) t 2 UNSAT 217.8
+U (1, 5) t 2 UNSAT 294.1
+U (2, 5) t 2 UNSAT 190.9
+U (1, 8) t 2 UNSAT 298.4
+U (1, 9) t 2 UNSAT 299.1
+U (2, 7) t 2 UNSAT 192.0
+U (2, 8) t 2 UNSAT 203.8
+U (2, 9) t 2 UNSAT 217.3
+U (3, 5) t 2 UNSAT 265.7
+U (3, 8) t 2 UNSAT 237.9
+U (3, 7) t 2 UNSAT 291.1
+U (5, 6) t 2 UNSAT 1413.1
+U (4, 5) t 2 UNSAT 256.4
+U (4, 7) t 2 UNSAT 255.9
+U (3, 9) t 2 UNSAT 425.3
+U (4, 9) t 2 UNSAT 202.3
+U (4, 8) t 2 UNSAT 329.3
+U (0, 5) t 3 UNSAT 271.6
+U (0, 7) t 3 UNSAT 219.1
+U (0, 8) t 3 UNSAT 251.4
+U (0, 9) t 3 UNSAT 264.4
+U (1, 5) t 3 UNSAT 260.5
+U (1, 7) t 3 UNSAT 277.3
+U (5, 6) t 3 UNSAT 884.6
+U (1, 8) t 3 UNSAT 231.2
+U (1, 9) t 3 UNSAT 307.6
+U (2, 5) t 3 UNSAT 223.2
+U (2, 8) t 3 UNSAT 239.8
+U (2, 7) t 3 UNSAT 296.4
+U (2, 9) t 3 UNSAT 240.7
+U (3, 5) t 3 UNSAT 276.2
+U (3, 7) t 3 UNSAT 283.4
+U (3, 9) t 3 UNSAT 254.5
+U (3, 8) t 3 UNSAT 315.3
+U (4, 5) t 3 UNSAT 253.4
+U (4, 7) t 3 UNSAT 245.0
+U (0,) t 1 UNSAT 228.6 
+U (4, 9) t 3 UNSAT 256.1
+U (4, 8) t 3 UNSAT 298.2
+U (1,) t 1 UNSAT 304.7 
+U (2,) t 1 UNSAT 248.6 
+U (4,) t 1 UNSAT 313.2 
+U (7,) t 1 UNSAT 216.7 
+U (5,) t 1 UNSAT 346.2 
+U (8,) t 1 UNSAT 395.3 
+U (9,) t 1 UNSAT 298.9 
+U (3,) t 1 UNSAT 816.2 
+U (0,) t 2 UNSAT 1382.3 
