@@ -52,3 +52,23 @@ every circuit found is monotone, so it would fall in range 64.
 
 Build: `g++ -O2 -march=native -o sa sa.cpp`, then e.g. `./sa 11 170 init180.txt out.txt 0.5 0.1 3e6`,
 then `python3 verify.py out.txt`.
+
+## Second lease, 28 Nov 2026 (range 20, "NOT output mask 14", verification phase)
+
+Two more 20-minute annealing runs started from the 178-gate cover (`terms178.txt`) ended
+at 179 and 180: no improvement. No new kind of circuit was found either. Ideas gone
+through on paper this time, none of which pays for a planted graph of this density (40%
+ones, largest all-ones rectangle 36 cells):
+
+- NOT as a free complement of a pure row set or pure column set (true on the promise):
+  only helps for sets of more than 16 rows, and the plant's sets have about 4.
+- Row sets as intersections (AND) of larger shared sets: the larger sets cost more than
+  they save.
+- Covering a superset with bigger rectangles and cutting the wrong cells out with one
+  NOT of a union of all-zero rectangles: both sides cost about half a gate per cell, so
+  the corrections eat the gain.
+- Merging terms that share one side, and products of three crosses: the plant has no such
+  coincidences.
+
+Handed back as `out_of_time` again. The honest reading is unchanged: 177 to 178 looks
+like the floor for covers of this shape, and 170 needs an idea I do not have.
