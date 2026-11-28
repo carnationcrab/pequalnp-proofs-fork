@@ -1,0 +1,62 @@
+# free x_i OR x_j (tables redone for the free wire)
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+# free x_i AND x_j, by the dual table (tables redone)
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+# free x_i OR x_j, base tables (can over-prune)
+E [[1, 2]] K 11 none
+E [[3, 5]] K 11 none
+E [[3, 4]] K 11 none
+E [[4, 5]] K 11 none
+E [[1, 5]] K 11 none
+E [[1, 3]] K 11 none
+E [[2, 4]] K 11 none
+E [[2, 3]] K 11 none
+E [[0, 1]] K 11 none
+E [[0, 3]] K 11 none
+E [[0, 2]] K 11 none
+E [[0, 4]] K 11 none
+E [[0, 5]] K 11 none
+E [[1, 4]] K 11 none
+E [[2, 5]] K 11 none
+# free x_i AND x_j, base tables (can over-prune)
+E [[1, 2]] K 11 none
+E [[3, 5]] K 11 none
+E [[4, 5]] K 11 none
+E [[3, 4]] K 11 none
+E [[1, 5]] K 11 none
+E [[1, 3]] K 11 none
+E [[2, 4]] K 11 none
+E [[2, 3]] K 11 none
+E [[0, 1]] K 11 none
+E [[0, 2]] K 11 none
+E [[0, 3]] K 11 none
+E [[0, 4]] K 11 none
+E [[0, 5]] K 11 none
+E [[1, 4]] K 11 none
+E [[2, 5]] K 11 none
