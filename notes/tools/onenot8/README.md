@@ -34,3 +34,14 @@ scripts are placeholders for the working folder).
   much past 30 to 40 seconds. Upstream CI gives the whole file about 20 minutes.
 - When the witness has 14 gates the whole file checks in about 90 seconds. When it has 15
   (L-meta-34244) the root searches at size 14 take many minutes each.
+
+## Checker rules that bit
+
+- 20 minutes and about 6.5 GB per file; a numeral longer than 20 digits is refused, so wide
+  masks must be built from 64-bit words (`big_expr`).
+- `oracle.py` runs the 1-vertex table one query per process with a cap. A stopped query leaves
+  that entry one lower than it could be, which is still a valid bound.
+- `mk.py` can split a root search into the NOT-first part plus n hash chunks (`plan`), each its
+  own theorem, so kernel memory is freed between them.
+- Two units so far (34244, 33505) have a 15-gate witness and a size-14 one-NOT search of more
+  than 10 CPU-minutes. Units with a 14-gate witness should be cheap.
