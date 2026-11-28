@@ -37,3 +37,13 @@ that piece is the reason.
 `mk.py` now takes an explicit list of hash masks for a search (used to give the heavy
 hash value its own theorem); `measure_plan.py` measures exactly the pieces that will be
 in the file.
+
+## Outcome
+
+Not sent. At 11:11 UTC on 28 Nov 2026 the desk withdrew the unit as proved: upstream pull
+request #54935 by another contributor (a 424 KB file with its own search) was merged at
+11:07 UTC. That request has a number about 700 below the ones being opened when the desk
+gave this unit out, so it was already waiting in the checker's queue. The proof here was
+finished and checked at 10:00 UTC but its pull request had to be opened by hand and was
+not open yet. Lesson: in this project a finished proof is only safe once its pull request
+exists; a unit can be handed out while an older request for it is still in the queue.
