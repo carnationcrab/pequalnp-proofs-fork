@@ -65,3 +65,9 @@ generated 272 KB file compiles without errors in 14 minutes.
 Also in `../onenot8/`: the engine's 15-gate limit is only a constant (`L ≤ 15` and
 `Nat.ble e.2 15`); with 16 the soundness proof still compiles. It does not help in
 practice: for the 16-gate graphs the size-15 searches run far over the time limit.
+
+`triples.py`: the cheapest reliable oracle found so far. One engine variant (`def xw`
+changed so that an E entry (8+i, j) means x_i AND x_j) takes free AND and OR gates on
+inputs without recompiling. With three such gates fixed a query takes about 10 s, so all
+triples can be tested (452 classes for a table with 10 symmetries, 28 minutes on 3
+cores). Validated on the table of L-meta-47155. Pairs (two gates fixed) run out of memory.
