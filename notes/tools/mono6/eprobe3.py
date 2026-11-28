@@ -39,4 +39,6 @@ def run(unit, D, E, K):
 if __name__=='__main__':
     unit=sys.argv[1]; D=sys.argv[2]; K=int(sys.argv[3]); base=[tuple(p) for p in json.loads(sys.argv[4])]; ps=json.loads(sys.argv[5])
     for p in ps:
-        print('E',base+[tuple(p)],'K',K,run(unit,D,base+[tuple(p)],K),flush=True)
+        r=run(unit,D,base+[tuple(p)],K)
+        print('E',base+[tuple(p)],'K',K,r,flush=True)
+        if r[0]=='FOUND' and os.environ.get('STOPFOUND'): break
