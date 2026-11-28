@@ -45,3 +45,7 @@ scripts are placeholders for the working folder).
   own theorem, so kernel memory is freed between them.
 - Two units so far (34244, 33505) have a 15-gate witness and a size-14 one-NOT search of more
   than 10 CPU-minutes. Units with a 14-gate witness should be cheap.
+- Four units checked so far (34244, 33505, 33096, 32137) all have a 15-gate witness. For them
+  the size-14 searches with one to three NOT gates sit in a few first-gate sub-searches of more
+  than 18 s and 6 GB each, which the hash split cannot divide. See
+  `notes/research/L-meta-32137/README.md`.
