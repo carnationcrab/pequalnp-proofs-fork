@@ -39,7 +39,7 @@ T = [tuple(e) for e in rt['rt1'] + rt['rt2'] + rt['rt3']]
 FF = 2 ** MM - 1
 from concurrent.futures import ThreadPoolExecutor
 jobs = [(s - 2, t) for t in range(s - 2, -1, -1)] + [(s - 1, t) for t in range(s - 1, 0, -1)]
-CAP = int(os.environ.get('CAP', '6500')); TMAX = int(os.environ.get('TMAX', '150'))
+CAP = int(os.environ.get('CAP', '8500')); TMAX = int(os.environ.get('TMAX', '150'))
 res = {}
 with ThreadPoolExecutor(2) as ex:
     futs = {(K, t): ex.submit(run_chunk, unit, D, T, K, t, FF, 1, CAP, TMAX, f'f_{K}_{t}') for K, t in jobs}
