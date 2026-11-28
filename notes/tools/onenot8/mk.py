@@ -54,18 +54,34 @@ def rootblock(s, plan=None):
     c = s - 1; K0 = s - 2
     D = ['set_option maxRecDepth 100000 in', 'set_option maxHeartbeats 0 in']
     o = []
-    for n in sorted(set(v for v in plan.values() if v >= 2)):
+    for n in sorted(set(v for v in plan.values() if isinstance(v, int) and v >= 2)):
         for i in range(n): o.append('def HM%d_%d : ℕ := %s' % (n, i, big_expr(hmask(n, i))))
+    for (kind, t), v in sorted((k, v) for k, v in plan.items() if isinstance(v, (list, tuple))):
+        for i, msk in enumerate(v): o.append('def HX%s%d_%d : ℕ := %s' % (kind, t, i, big_expr(msk)))
     o += D + ['theorem root_p : pOk 0 rt = true := by decide +kernel']
     def section(kind, K, L, ts):
         pre = 'root' if kind == 'r' else 'proot'
         mode = {t: plan.get((kind, t), 1 if t < 4 else 0) for t in ts}
-        grp = [t for t in ts if mode[t] == 0]
+        grp = [t for t in ts if isinstance(mode[t], int) and mode[t] == 0]
         if len(grp) == 1: mode[grp[0]] = 1; grp = []
         out = []; bul = {}
         for t in ts:
             n = mode[t]
-            if n == 1:
+            if isinstance(n, (list, tuple)):
+                mnames = ['HX%s%d_%d' % (kind, t, i) for i in range(len(n))]
+                names = ['%s_%d_m' % (pre, t)] + ['%s_%d_c%d' % (pre, t, i) for i in range(len(n))]
+                out += D + ['theorem %s : chk [] rt 0 %d %d 0 1 = false := by decide +kernel' % (names[0], K, t)]
+                for i in range(len(n)):
+                    out += D + ['theorem %s : chk [] rt 0 %d %d %s 0 = false := by decide +kernel' % (names[i + 1], K, t, mnames[i])]
+                M = '[(0, 1), ' + ', '.join('(%s, 0)' % x for x in mnames) + ']'
+                out += ['set_option maxRecDepth 100000 in',
+                        'lemma %s_%d_all : ∃ M : List (ℕ × ℕ), mFull M = true ∧ ∀ p ∈ M, chk [] rt 0 %d %d p.1 p.2 = false :=' % (pre, t, K, t),
+                        '  ⟨%s, by decide +kernel, fun p hp => by' % M,
+                        '    simp only [List.mem_cons, List.not_mem_nil, or_false] at hp',
+                        '    rcases hp with %s' % ' | '.join(['rfl'] * (len(n) + 1)),
+                        '    exacts [%s]⟩' % ', '.join(names)]
+                bul[t] = 'exact %s_%d_all' % (pre, t)
+            elif n == 1:
                 out += D + ['theorem %s_%d : chk [] rt 0 %d %d FF 1 = false := by decide +kernel' % (pre, t, K, t)]
                 bul[t] = 'exact one %s_%d' % (pre, t)
             elif n >= 2:
